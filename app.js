@@ -8,12 +8,29 @@ const loadStates = async () => {
   try {
     const response = await fetch("nigeria-states.geojson");
     const data = await response.json();
+const citiesLayer = L.geoJSON(data, {
+  style: (feature) => {
+    return{
+      fillColor: "grey",
+      color: "#333333",
+      weight: 1,
+      fillOpacity: 0.6
+    };
+  },
+ onEachFeature: (feature, layer) => {
+    layer.on("mouseover", () => {
+      layer.setStyle({weight: 1.5, fillColor: "black", fillOpacity: 0.4})
+  });
+    layer.on("mouseout", () => {
+      citiesLayer.resetStyle(layer)
+  })
+    layer.bindTooltip(feature.properties.NAME_1)
+  }
+ 
+ 
+ 
 
-    L.geoJSON(data, {
-      onEachFeature: (feature, layer) => {
-        layer.bindPopup(feature.properties.NAME_1);
-      }
-    }).addTo(map);
+}).addTo(map);
   } catch (error) {
     console.log("Could not load states:", error);
   }
