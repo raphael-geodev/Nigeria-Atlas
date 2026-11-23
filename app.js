@@ -26,10 +26,6 @@ const citiesLayer = L.geoJSON(data, {
   })
     layer.bindTooltip(feature.properties.NAME_1)
   }
- 
- 
- 
-
 }).addTo(map);
   } catch (error) {
     console.log("Could not load states:", error);
