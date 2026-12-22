@@ -11,7 +11,7 @@ const ZONE_COLORS = {
   'South West': '#8c564b',
 };
 
-export default function MapView({features}) {
+export default function MapView({features, selectedUnit, onSelectUnit}) {
     const mapContainerRef = useRef(null);
     const mapInstanceRef = useRef(null);
     const geoLayerRef = useRef(null);
@@ -43,13 +43,22 @@ export default function MapView({features}) {
         const layer = L.geoJSON(
             {type: 'FeatureCollection', features },
             {
-                style:(feature) => ({
+                style:(feature) => {
+                    const isSelected = selectedUnit?.name === feature.properties.name;
+                    return {
                     fillColor: ZONE_COLORS[feature.properties.zone] || '#999',
-                    weight: 1.5,
+                    weight: isSelected ? 3 : 1.5,
                     opacity: 1, 
-                    color: '#fffffff',
-                    fillOpacity: 0.65
-                }),
+                    color: isSelected ? '#000000' : '#ffffff',
+                    fillOpacity: isSelected ? 0.9 : 0.65
+                    };
+                },
+                onEachFeature: (feature, polygonLayer) => {
+                    polygonLayer.bindTooltip(feature.properties.name, {sticky: true});
+                    polygonLayer.on('click', () => {
+                        onSelectUnit(features.properties);
+                    });
+                }
             }
         ).addTo(map);
 
@@ -58,12 +67,12 @@ export default function MapView({features}) {
         if (features.length > 0) {
             map.fitBounds(layer.getBounds(), {padding: [20, 20]});
         }
-    }, [features]);
+    }, [features, selectedUnit, onSelectUnit]);
 
     return (
         <div 
             ref={mapContainerRef}
-            style={{height: '500px', width: '100%', border: '1px solid #ccc'}}
+            style={{height: '100vh', width: '100%', border: '1px solid #ccc'}}
         />
     );
 }

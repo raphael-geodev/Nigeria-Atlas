@@ -67,7 +67,7 @@ export default function  App() {
           ))}
         </ul>
       </div>
-      <MapView features={filteredFeatures}/>
+      <MapView features={filteredFeatures} selectedUnit={selectedUnit} onSelectUnit={setSelectedUnit}/>
       <SidePanel unit={selectedUnit} onClose={() => setSelectedUnit(null)} />
     </div>
   );
