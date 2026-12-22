@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import SidePanel from './components/SidePanel.jsx'
+import MapView from './components/MapView.jsx'
+
 
 export default function  App() {
   const [geoData, setGeoData] = useState(null);
@@ -48,7 +50,7 @@ export default function  App() {
             <option key={zone} value={zone}>{zone}</option>
           ))}
         </select>
-
+       
         <ul>
           {filteredFeatures.map((feature) => (
             <li
@@ -65,6 +67,7 @@ export default function  App() {
           ))}
         </ul>
       </div>
+      <MapView />
       <SidePanel unit={selectedUnit} onClose={() => setSelectedUnit(null)} />
     </div>
   );
